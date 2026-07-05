@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DocumentGPT</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="workspace">
+      <aside class="sidebar" aria-label="Document controls">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">DG</div>
+          <div>
+            <h1>DocumentGPT</h1>
+            <p>Enterprise document assistant</p>
+          </div>
+        </div>
+
+        <label class="dropzone" for="fileInput">
+          <input id="fileInput" type="file" accept=".pdf,.doc,.docx,.txt,application/pdf,text/plain" hidden>
+          <span class="drop-icon" aria-hidden="true">+</span>
+          <strong>Upload document</strong>
+          <small>PDF, DOCX, DOC, TXT up to 25 MB</small>
+          <span id="uploadState" class="upload-state">Drop files here</span>
+        </label>
+
+        <div class="search-box">
+          <input id="searchInput" type="search" placeholder="Search knowledge base">
+          <button id="searchButton" type="button" title="Search" aria-label="Search knowledge base">
+            <span>Search</span>
+          </button>
+        </div>
+
+        <div class="stats">
+          <div><strong id="docCount">0</strong><span>Docs</span></div>
+          <div><strong id="chunkCount">0</strong><span>Chunks</span></div>
+          <div><strong id="readyCount">0</strong><span>Ready</span></div>
+        </div>
+
+        <div class="panel-title">
+          <h2>Documents</h2>
+          <button id="refreshButton" type="button" title="Refresh documents">Refresh</button>
+        </div>
+        <div id="documents" class="documents"></div>
+      </aside>
+
+      <section class="main-panel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">RAG workspace</p>
+            <h2>Ask across uploaded knowledge</h2>
+          </div>
+          <div class="status-pill" id="apiStatus">Checking</div>
+        </header>
+
+        <section id="chat" class="chat" aria-live="polite"></section>
+
+        <form id="askForm" class="composer">
+          <textarea id="questionInput" rows="2" placeholder="Ask about policies, architecture, contracts, notes..."></textarea>
+          <button id="askButton" type="submit">Ask</button>
+        </form>
+
+        <section class="results-band">
+          <div class="panel-title">
+            <h2>Sources</h2>
+            <span id="resultCount">0 results</span>
+          </div>
+          <div id="results" class="results"></div>
+        </section>
+      </section>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
